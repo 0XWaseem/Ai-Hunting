@@ -56,3 +56,8 @@ Informational on its own; findings that expose auth bypass, takeover, or injecti
 - [[dorking]]
 - [[subdomain-takeover]]
 - [[api-testing]]
+
+## Field-tested patterns (report corpus, 2026)
+- **Exposed cloud/build artifacts** are a recurring high-value recon find — see the dedicated `skills/cloud-exposure.md` (public Firebase RTDB, S3/GCS listing, webpack `stats.json`/source maps, secrets in JS runtime config, registry/WordPress-REST enumeration).
+- Pull secrets/endpoints from JS runtime config objects (`__meteor_runtime_config__`, `firebaseConfig`) and source maps.
+- WordPress REST `/wp-json/wp/v2/users` and login-error differentials enumerate users/admins across every multisite subpath.

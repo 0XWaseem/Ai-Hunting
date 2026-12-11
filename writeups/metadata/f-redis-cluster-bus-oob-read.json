@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-redis-cluster-bus-oob-read",
+  "target": "HackerOne #3849950 (Redis CE 8.8.0)",
+  "vuln_class": "memory-safety",
+  "title": "Unauthenticated cluster-bus PING extension OOB read crashes node",
+  "severity": "high",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "rce": false
+  },
+  "reason": "A 32-bit cluster-bus PING extension length is truncated to 16-bit; the parser advances past the receive buffer causing an OOB read and node crash. Reference onl",
+  "reviewer": "report-intake-2026"
+}

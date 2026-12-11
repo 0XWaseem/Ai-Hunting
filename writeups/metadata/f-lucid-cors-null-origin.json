@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-lucid-cors-null-origin",
+  "target": "HackerOne #3800438 (Lucid)",
+  "vuln_class": "api-testing",
+  "title": "CORS null-origin misconfiguration leaks authenticated session",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "The endpoint returns Access-Control-Allow-Origin: null with Allow-Credentials: true; an attacker page loaded via data:/sandboxed iframe (origin null) reads the ",
+  "reviewer": "report-intake-2026"
+}

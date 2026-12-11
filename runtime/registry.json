@@ -347,6 +347,69 @@
         "filesystem",
         "rce"
       ]
+    },
+    "pre-account-takeover": {
+      "name": "Pre-Account Takeover (unverified-email & SSO binding)",
+      "file": "skills/pre-account-takeover.md",
+      "phase": "exploit",
+      "severity": "high",
+      "aliases": [
+        "pre-account-takeover",
+        "pre-ato",
+        "account-linking",
+        "unverified-email",
+        "sso-binding",
+        "pre-registration-ato"
+      ],
+      "tags": [
+        "web",
+        "auth",
+        "account-takeover",
+        "oauth"
+      ]
+    },
+    "cloud-exposure": {
+      "name": "Cloud & Build-Artifact Exposure (secrets, buckets, registries)",
+      "file": "skills/cloud-exposure.md",
+      "phase": "recon",
+      "severity": "high",
+      "aliases": [
+        "cloud-exposure",
+        "exposed-secrets",
+        "firebase",
+        "s3-bucket",
+        "bucket-listing",
+        "secrets-in-js",
+        "source-map",
+        "webpack-stats",
+        "registry-exposure"
+      ],
+      "tags": [
+        "recon",
+        "cloud",
+        "secrets",
+        "misconfig"
+      ]
+    },
+    "unicode-abuse": {
+      "name": "Unicode & Homoglyph Abuse (audit-log evasion, validation bypass)",
+      "file": "skills/unicode-abuse.md",
+      "phase": "exploit",
+      "severity": "medium",
+      "aliases": [
+        "unicode-abuse",
+        "homoglyph",
+        "invisible-characters",
+        "audit-log-evasion",
+        "unicode-validation-bypass",
+        "zero-width"
+      ],
+      "tags": [
+        "web",
+        "input-validation",
+        "logic",
+        "anti-forensics"
+      ]
     }
   },
   "aliases": {
@@ -428,7 +491,28 @@
     "open-redirect": "open-redirect",
     "race-condition": "race-condition",
     "business-logic": "business-logic",
-    "file-upload": "file-upload"
+    "file-upload": "file-upload",
+    "pre-account-takeover": "pre-account-takeover",
+    "pre-ato": "pre-account-takeover",
+    "account-linking": "pre-account-takeover",
+    "unverified-email": "pre-account-takeover",
+    "sso-binding": "pre-account-takeover",
+    "pre-registration-ato": "pre-account-takeover",
+    "cloud-exposure": "cloud-exposure",
+    "exposed-secrets": "cloud-exposure",
+    "firebase": "cloud-exposure",
+    "s3-bucket": "cloud-exposure",
+    "bucket-listing": "cloud-exposure",
+    "secrets-in-js": "cloud-exposure",
+    "source-map": "cloud-exposure",
+    "webpack-stats": "cloud-exposure",
+    "registry-exposure": "cloud-exposure",
+    "unicode-abuse": "unicode-abuse",
+    "homoglyph": "unicode-abuse",
+    "invisible-characters": "unicode-abuse",
+    "audit-log-evasion": "unicode-abuse",
+    "unicode-validation-bypass": "unicode-abuse",
+    "zero-width": "unicode-abuse"
   },
   "routes": {
     "start": [
@@ -445,7 +529,8 @@
       "recon",
       "subdomain-enumeration",
       "dorking",
-      "subdomain-takeover"
+      "subdomain-takeover",
+      "cloud-exposure"
     ],
     "web": [
       "xss",
@@ -467,7 +552,8 @@
       "auth-bypass",
       "jwt",
       "oauth",
-      "csrf"
+      "csrf",
+      "pre-account-takeover"
     ],
     "injection": [
       "sqli",
@@ -478,7 +564,8 @@
     "client-side": [
       "xss",
       "csrf",
-      "open-redirect"
+      "open-redirect",
+      "unicode-abuse"
     ],
     "server-side": [
       "sqli",
@@ -492,7 +579,9 @@
     "logic": [
       "business-logic",
       "idor",
-      "race-condition"
+      "race-condition",
+      "pre-account-takeover",
+      "unicode-abuse"
     ],
     "upload": [
       "file-upload",
@@ -511,7 +600,8 @@
       "ssti",
       "lfi",
       "auth-bypass",
-      "file-upload"
+      "file-upload",
+      "cloud-exposure"
     ],
     "full": [
       "recon",
@@ -533,7 +623,10 @@
       "open-redirect",
       "race-condition",
       "business-logic",
-      "file-upload"
+      "file-upload",
+      "pre-account-takeover",
+      "cloud-exposure",
+      "unicode-abuse"
     ]
   },
   "agents": {

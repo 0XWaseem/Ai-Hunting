@@ -28,7 +28,7 @@ class TestRegistryIntegrity(unittest.TestCase):
     def test_skill_count_within_budget(self):
         n = len(self.registry["skills"])
         self.assertGreaterEqual(n, 10)
-        self.assertLessEqual(n, 20)
+        self.assertLessEqual(n, 23)
 
     def test_all_aliases_bidirectional(self):
         for alias, sid in self.registry["aliases"].items():

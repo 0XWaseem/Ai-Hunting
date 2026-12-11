@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-cdd-unicode-audit-log-evasion",
+  "target": "HackerOne #3759212 / #3760717 (Collaborative Drug Discovery)",
+  "vuln_class": "unicode-abuse",
+  "title": "Audit-log obfuscation via invisible Unicode display name",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_output_encoding": true
+  },
+  "reason": "Invisible Unicode (U+3164) in name/subject fields passes 'not blank' validation yet renders empty, making the actor anonymous in activity/audit logs.",
+  "reviewer": "report-intake-2026"
+}

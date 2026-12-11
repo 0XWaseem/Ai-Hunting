@@ -26,3 +26,14 @@ _(none yet — see memory/FALSE_POSITIVE_DB.md)_
 - Request showing the URL parameter + response differing between canary and
   internal address (or canary hit log).
 - Never capture metadata secrets into evidence; note the exposure only.
+## Corpus observations (2026 report intake)
+
+- **Private-IP filter bypass ladder (blind SSRF):** RFC1918 ranges (`10/8`,
+  `172.16/12`, `192.168/16`) often NOT blocked even when loopback/metadata are;
+  follow 302 redirects to `127.0.0.1`; try hex/decimal/octal/IPv4-mapped/
+  trailing-dot host encodings; `userinfo@` tricks. Timing oracle (immediate 400 =
+  blocked, 30s timeout = outbound attempt) for internal host/port discovery (Redis
+  CloudImport `storageSettings.url`).
+- **Egress-proxy credential leak:** a server-side URL fetch that routes through an
+  egress proxy can leak proxy credentials to an attacker-controlled server (Bilt/HF).
+- Use only a user-provided Collaborator domain; never curl it yourself (see AGENTS §12).

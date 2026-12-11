@@ -56,3 +56,10 @@ Unauthenticated admin access or account takeover -> P1; MFA bypass on privileged
 - [[api-testing]]
 - [[sqli]]
 - [[xss]]
+
+## Field-tested patterns (report corpus, 2026)
+- **UI-vs-API authz gap (BFLA):** when the UI returns 403 or hides a control, replay the raw API call with a low-privileged session (Crowdin member-list/AI-prompts, CDD parsers).
+- **Role lifecycle abuse:** downgraded/removed users replay captured privileged requests, re-add themselves, or finish actions started while privileged (CDD lockout, Lucid owner-reclaim, Redis admin-key-after-downgrade, Mistral self-promote).
+- **Missing authentication:** drop cookie/Authorization entirely on `/public/*`, `/api/internal/*`, `/auth/token`.
+- **Weak tokens → ATO:** predictable reset tokens (small hex delta), UUIDv1 time-based tokens, pre-verification token leakage.
+- See `memory/targets/broken-access-control.md`, `memory/targets/auth-bypass.md`, and `skills/pre-account-takeover.md`.

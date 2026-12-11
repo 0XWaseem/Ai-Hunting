@@ -59,3 +59,10 @@ Redirect_uri or code theft leading to full account takeover -> P1; login CSRF or
 - [[jwt]]
 - [[csrf]]
 - [[open-redirect]]
+
+## Field-tested patterns (report corpus, 2026)
+- **SSO binding not revoked on email change:** after an email change, the old linked IdP (`sub`) still authenticates into the same account → persistent ATO (Crowdin Google SSO).
+- **2FA bypass via linked IdP:** 2FA enforced on password login but skipped on external-IdP sign-in (TurboSquid via Shutterstock SSO).
+- **Account-linking pre-verification** overlaps with pre-ATO — see `skills/pre-account-takeover.md`.
+- **Code/token exchange flaws:** `otp_rt`/code exchange, `redirect_uri` allowlist, missing `state`, token leakage via `Referer`/open redirect.
+- Checklist: `memory/targets/oauth.md`.

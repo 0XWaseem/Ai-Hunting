@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-picmonkey-token-leak-magiclink-ato",
+  "target": "HackerOne #3876491 (PicMonkey)",
+  "vuln_class": "pre-account-takeover",
+  "title": "Persistent ATO via pre-verification token leakage + magic-link replay",
+  "severity": "critical",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true,
+    "privilege_escalation": true
+  },
+  "reason": "A user endpoint returns id_token/refresh_token before email verification; the tokens remain valid after password change and can be replayed in the Magic Link fl",
+  "reviewer": "report-intake-2026"
+}

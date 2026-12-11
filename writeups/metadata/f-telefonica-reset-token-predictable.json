@@ -1,0 +1,18 @@
+{
+  "finding_id": "f-telefonica-reset-token-predictable",
+  "target": "YesWeHack #YWH-PGM7954-624 (telefonica)",
+  "vuln_class": "auth-bypass",
+  "title": "Predictable password-reset token leads to ATO",
+  "severity": "critical",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true,
+    "weak_token": true,
+    "privilege_escalation": true
+  },
+  "reason": "Reset links are near-identical across parallel requests; only ~4 hex chars vary. Brute the delta to reset any user's password. Registration also leaks account e",
+  "reviewer": "report-intake-2026"
+}

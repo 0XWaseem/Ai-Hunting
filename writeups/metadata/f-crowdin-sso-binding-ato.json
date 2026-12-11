@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-crowdin-sso-binding-ato",
+  "target": "HackerOne #3862975 (Crowdin)",
+  "vuln_class": "oauth",
+  "title": "Persistent ATO via Google SSO binding not revoked on email change",
+  "severity": "critical",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true,
+    "privilege_escalation": true
+  },
+  "reason": "Changing the account email does not rebind or revoke the linked Google OAuth sub; the attacker's original Google account keeps full authenticated access to the ",
+  "reviewer": "report-intake-2026"
+}

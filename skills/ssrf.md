@@ -56,3 +56,9 @@ Cloud metadata credential exposure -> P1; internal service access -> P1/P2; blin
 - [[sqli]]
 - [[auth-bypass]]
 - [[subdomain-takeover]]
+
+## Field-tested patterns (report corpus, 2026)
+- **Private-IP filter bypass ladder (blind):** RFC1918 ranges often unblocked even when loopback/metadata are; follow 302 → `127.0.0.1`; hex/decimal/octal/IPv4-mapped/trailing-dot encodings; `userinfo@` tricks.
+- **Timing oracle:** immediate 400 = blocked; long timeout = outbound attempt → internal host/port discovery (Redis CloudImport `storageSettings.url`).
+- **Egress-proxy credential leak:** server-side fetch via an egress proxy can leak proxy creds to an attacker server (Bilt/HF).
+- OOB discipline: user-provided Collaborator domain only; never curl it yourself. See `memory/targets/ssrf.md`.

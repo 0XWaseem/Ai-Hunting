@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-bilt-pos-missing-auth-enumeration",
+  "target": "HackerOne #3991108 (Bilt)",
+  "vuln_class": "auth-bypass",
+  "title": "Unauthenticated POS check enumeration exposes cross-merchant transactions",
+  "severity": "high",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true,
+    "object_reference_guessable": true
+  },
+  "reason": "A predictable list parameter leaks object ids across merchants; a second unauthenticated endpoint returns full transaction data including card brand and last4. ",
+  "reviewer": "report-intake-2026"
+}

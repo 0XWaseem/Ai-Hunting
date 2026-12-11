@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-telefonica-hidden-projects-and-wp-userenum",
+  "target": "YesWeHack #YWH-PGM7954-626 (telefonica)",
+  "vuln_class": "cloud-exposure",
+  "title": "Unauthenticated hidden-projects API + WordPress user enumeration",
+  "severity": "high",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true,
+    "verbose_error": true
+  },
+  "reason": "A generic missing-authorization filter returns hidden/draft/delete project records unauthenticated, plus WP REST user enumeration across 9 country subsites and ",
+  "reviewer": "report-intake-2026"
+}

@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-picmonkey-cdn-paywall-bypass",
+  "target": "HackerOne #3882117 (PicMonkey)",
+  "vuln_class": "business-logic",
+  "title": "Free-tier full-res download via Google CDN URL manipulation",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "Document list returns googleusercontent CDN URLs; appending =s0 or -d yields the original full-resolution asset, bypassing the Pro paywall.",
+  "reviewer": "report-intake-2026"
+}

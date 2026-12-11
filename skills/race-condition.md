@@ -57,3 +57,10 @@ Double-spend, duplicate withdrawal, or balance overdraw -> P1; OTP/reset limit b
 - [[business-logic]]
 - [[csrf]]
 - [[jwt]]
+
+## Field-tested patterns (report corpus, 2026)
+- **HTTP/2 single-packet attack:** Burp "Send group in parallel", 20-50 identical requests, to defeat rate limits / lockouts / one-time actions (CDD login lockout).
+- **Counter races:** concurrent login/OTP/comment/invite before the read-modify-write counter updates (HF TOTP attempt-limit, HF comment rate-limit).
+- **Duplicate creation:** parallel membership/project create → duplicate records with different ids → inconsistent authz (CDD vault_members, Crowdin duplicate project id).
+- **Auth-state TOCTOU:** start a privileged action, change role mid-flight, complete it (Redis admin-key-after-downgrade).
+- Note: lockout-DoS alone is often ineligible — chain the race to a confidentiality/integrity impact. See `memory/targets/race-condition.md`.

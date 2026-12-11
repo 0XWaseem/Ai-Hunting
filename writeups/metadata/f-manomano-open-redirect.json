@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-manomano-open-redirect",
+  "target": "HackerOne #3836460 (ManoMano)",
+  "vuln_class": "open-redirect",
+  "title": "Open redirect via redirect_url on signup",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P4",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_output_encoding": true
+  },
+  "reason": "The signup redirect_url is unvalidated; after completing the flow the victim is redirected to an attacker-controlled host. Low impact unless chained to token/OA",
+  "reviewer": "report-intake-2026"
+}

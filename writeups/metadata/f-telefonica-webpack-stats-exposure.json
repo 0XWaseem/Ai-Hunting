@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-telefonica-webpack-stats-exposure",
+  "target": "YesWeHack #YWH-PGM7954-618 (telefonica)",
+  "vuln_class": "cloud-exposure",
+  "title": "Webpack stats.json build artifact exposed",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "A public webpack stats.json exposes the frontend module map, internal filesystem paths, and CI/CD info, dramatically improving recon of auth and business-logic ",
+  "reviewer": "report-intake-2026"
+}

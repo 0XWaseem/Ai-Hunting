@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hf-anonymous-docker-registry",
+  "target": "HackerOne #3990369 (Hugging Face)",
+  "vuln_class": "cloud-exposure",
+  "title": "Anonymous read to enterprise Docker registry",
+  "severity": "critical",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "The registry /auth/token issues a 'public' bearer granting read to 185 repositories including internal/unreleased model variants; submitted Basic-Auth passwords",
+  "reviewer": "report-intake-2026"
+}

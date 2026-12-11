@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hotmart-s3-paywall-bypass",
+  "target": "HackerOne #3771730 (Hotmart/Teachable)",
+  "vuln_class": "cloud-exposure",
+  "title": "Platform-wide paywall bypass via S3 ListBucket",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "The shared backend S3 bucket has directory listing enabled without auth; enumerate keys and download every creator's premium content \u2014 a platform-wide paywall b",
+  "reviewer": "report-intake-2026"
+}

@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-turbosquid-2fa-bypass-sso",
+  "target": "HackerOne #3884787 (TurboSquid)",
+  "vuln_class": "oauth",
+  "title": "2FA bypass via linked Shutterstock SSO",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true
+  },
+  "reason": "Two-factor authentication is enforced on the email/password path but bypassed by authenticating through a linked external identity provider.",
+  "reviewer": "report-intake-2026"
+}

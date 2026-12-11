@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-redis-blind-ssrf-import",
+  "target": "HackerOne #3850852 (Redis)",
+  "vuln_class": "ssrf",
+  "title": "Blind SSRF in CloudImport via incomplete private-IP filtering",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "ssrf_metadata": true,
+    "no_authorization_check": true
+  },
+  "reason": "The import worker fetches a user URL; loopback/metadata are blocked but RFC1918 ranges and 302-redirects to 127.0.0.1 are not, with encoding bypasses and a timi",
+  "reviewer": "report-intake-2026"
+}

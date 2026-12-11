@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hotmart-upload-limit-clientside",
+  "target": "HackerOne #3844552 (Hotmart)",
+  "vuln_class": "business-logic",
+  "title": "Server-side upload-limit bypass via client-side config manipulation",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "Upload limits are returned to the frontend and trusted; intercepting and raising byteSizeLimit/maxFilesPerEntity lets uploads exceed limits with no independent ",
+  "reviewer": "report-intake-2026"
+}

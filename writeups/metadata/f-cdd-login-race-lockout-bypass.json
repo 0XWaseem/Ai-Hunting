@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-cdd-login-race-lockout-bypass",
+  "target": "HackerOne #3757036 (Collaborative Drug Discovery)",
+  "vuln_class": "race-condition",
+  "title": "Race condition on login bypasses brute-force lockout",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "race_condition": true,
+    "auth_bypass": true
+  },
+  "reason": "The 5-attempt lockout counter updates non-atomically; a 20-50 request HTTP/2 single-packet burst bypasses it entirely, enabling unlimited brute force.",
+  "reviewer": "report-intake-2026"
+}

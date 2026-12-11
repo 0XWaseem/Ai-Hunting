@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-cdd-idor-ontology-templates",
+  "target": "HackerOne #3755716 / ReportCDD (Collaborative Drug Discovery)",
+  "vuln_class": "idor",
+  "title": "Cross-tenant IDOR/BOLA via predictable account IDs in ontology templates",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "object_reference_guessable": true,
+    "no_authorization_check": true
+  },
+  "reason": "Low-privileged users read any organization's ontology templates by swapping a sequential account_id; authorization is enforced only in the React UI, not server-",
+  "reviewer": "report-intake-2026"
+}

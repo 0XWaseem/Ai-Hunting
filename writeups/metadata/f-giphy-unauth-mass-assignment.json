@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-giphy-unauth-mass-assignment",
+  "target": "HackerOne #3861549 (Shutterstock/Giphy)",
+  "vuln_class": "api-testing",
+  "title": "Unauthenticated mass assignment on reports API",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "mass_assignment": true,
+    "no_authorization_check": true
+  },
+  "reason": "OPTIONS discloses the backend schema; an anonymous POST over-posts privileged fields (moderator_action, reporter_notified, reporter_ip) enabling IP spoofing and",
+  "reviewer": "report-intake-2026"
+}

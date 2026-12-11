@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hf-race-comment-ratelimit",
+  "target": "HackerOne #3994474 (Hugging Face)",
+  "vuln_class": "race-condition",
+  "title": "Race condition bypasses comment rate limit",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "race_condition": true
+  },
+  "reason": "The comments-per-hour counter is read-modify-write; firing requests in parallel bypasses the 6/hour limit for persistent spam.",
+  "reviewer": "report-intake-2026"
+}

@@ -59,3 +59,10 @@ Free purchase, unauthorized withdrawal, or privilege escalation -> P1; discount 
 - [[race-condition]]
 - [[csrf]]
 - [[graphql]]
+
+## Field-tested patterns (report corpus, 2026)
+- **Quota/limit bypass:** exceed documented caps (seats, members, storage) via repeated/parallel create calls the server doesn't enforce (CDD 5,000-user cap).
+- **Client-side-trusted limits:** raise `byteSizeLimit`/`maxFilesPerEntity` in an intercepted config response → upload beyond limit (Hotmart).
+- **Paywall/entitlement bypass:** reach premium content via direct CDN URL suffixes (`=s0`, `-d`) or free-tier full-res download (PicMonkey).
+- **Workflow-state bypass:** replay actions after a blocking state transition — reply on a resolved thread, delete a parent mid-reply (CDD).
+- Checklist + payloads: `memory/targets/business-logic.md`.

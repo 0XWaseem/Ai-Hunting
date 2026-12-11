@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-cdd-readonly-export-download",
+  "target": "HackerOne #3781767 (Collaborative Drug Discovery)",
+  "vuln_class": "business-logic",
+  "title": "ReadOnly user downloads exports created with higher privileges",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "The export download endpoint checks permissions at creation time, not at download; a user downgraded to ReadOnly still downloads a full export via a freshly-iss",
+  "reviewer": "report-intake-2026"
+}

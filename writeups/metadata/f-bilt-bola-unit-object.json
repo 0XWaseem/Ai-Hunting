@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-bilt-bola-unit-object",
+  "target": "HackerOne #3990834 (Bilt)",
+  "vuln_class": "idor",
+  "title": "BOLA on unit object \u2014 any member reads another member's unit",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "object_reference_guessable": false,
+    "no_authorization_check": true
+  },
+  "reason": "Endpoint authenticates (401 without JWT) but never checks object ownership; any member reads another member's unit. Non-enumerable UUIDs cap impact unless ids l",
+  "reviewer": "report-intake-2026"
+}

@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hf-unverified-secondary-email-ato",
+  "target": "HackerOne #3992793 (Hugging Face)",
+  "vuln_class": "pre-account-takeover",
+  "title": "Pre-ATO via unverified secondary email association",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true
+  },
+  "reason": "A secondary email can be associated with an account before ownership is verified, reserving the address and enabling a password-reset ATO chain.",
+  "reviewer": "report-intake-2026"
+}

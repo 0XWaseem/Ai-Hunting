@@ -56,3 +56,10 @@ Unauthenticated admin API access or mass data exposure -> P1; authenticated BOLA
 - [[auth-bypass]]
 - [[ssrf]]
 - [[sqli]]
+
+## Field-tested patterns (report corpus, 2026)
+- **Schema disclosure via OPTIONS:** `OPTIONS` on an API often leaks the backend field schema — read it before mass-assignment testing (Giphy reports API).
+- **Mass assignment / over-posting:** inject privileged fields the UI never sends — `moderator_action`, `reporter_ip` (IP spoof), `overwrite:true`, cross-user `unitUuid`, `role`/`is_admin`. Test on every write endpoint.
+- **UI-vs-API authz gap:** 403 in UI ≠ 403 in API; replay raw calls per role.
+- **Client-trusted config:** endpoints returning limits/flags to the frontend (`byteSizeLimit`, `maxFilesPerEntity`) — modify the response and confirm the backend doesn't re-validate (Hotmart upload).
+- **CORS:** if a response reflects `Origin` or returns `Access-Control-Allow-Origin: null` with `Access-Control-Allow-Credentials: true`, an attacker page (data:/sandboxed iframe/about:blank) can read authenticated responses (Lucid `/users/userSession`). Prove with a browser PoC.

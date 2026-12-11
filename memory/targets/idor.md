@@ -25,3 +25,13 @@ _(none yet)_
 
 - Two requests from different accounts to the same object id (one denied path
   if exists, one successful cross-access), or documented absence of authz.
+## Corpus observations (2026 report intake)
+
+- Export/download endpoints with predictable names or presigned URLs are the top
+  IDOR surface (invoice/receipt PDFs, ELN exports, POS checks).
+- `GET /public/pos/checks?checkNumber=` (predictable) leaks checkId/orderId across
+  merchants, then `GET /public/pos/orders/{orderId}/checks/{checkId}` returns full
+  transaction incl. card brand + last4 (Bilt) — enumeration + missing auth chain.
+- `POST /marketplace/rest/v1/product/royalties/{INVITATION_ID}/cancel` cancels any
+  user's invitation — numeric id, no ownership check (Hotmart).
+- Distinguish from broken function-level authz: see `broken-access-control.md`.

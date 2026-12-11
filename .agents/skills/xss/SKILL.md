@@ -56,3 +56,9 @@ Stored XSS on admin/privileged page -> P1; stored on user-facing page -> P2; ref
 - [[sqli]]
 - [[auth-bypass]]
 - [[idor]]
+
+## Field-tested patterns (report corpus, 2026)
+- **HTML/stored injection in system emails:** user input in outbound email without encoding → trusted-domain phishing (Telefónica `name`).
+- **Stored HTML in rich text / forum:** arbitrary elements rendered (HF forum).
+- **XSS-as-DoS:** payload saved as a conversation/display name breaks rendering and disables features for all participants (Crowdin).
+- **Stored XSS → ATO** when rendered in admin/other-user context (Hotmart). Prove server-side storage + cross-context. See `memory/targets/xss.md`.

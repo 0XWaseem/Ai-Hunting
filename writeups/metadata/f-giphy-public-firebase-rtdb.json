@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-giphy-public-firebase-rtdb",
+  "target": "HackerOne #3865456 (Shutterstock/Giphy)",
+  "vuln_class": "cloud-exposure",
+  "title": "Publicly accessible Firebase Realtime Database",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "The GIPHY Arcade Firebase RTDB permits anonymous reads of internal game/template nodes. Resolved, $300.",
+  "reviewer": "report-intake-2026"
+}

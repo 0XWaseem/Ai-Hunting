@@ -26,3 +26,13 @@ _(none yet — see memory/FALSE_POSITIVE_DB.md)_
 - Request with payload + response showing reflection/execution.
 - Screenshot of execution (browser) for stored/reflected with interaction.
 - DOM XSS: proof of sink reachable from an attacker-controlled source.
+## Corpus observations (2026 report intake)
+
+- **HTML/stored injection in system emails:** user-controlled `name` embedded in
+  outbound emails without encoding → phishing from a trusted domain (Telefónica).
+- **Stored HTML in rich text / forum replies:** arbitrary HTML elements rendered
+  (Hugging Face forum).
+- **XSS string as DoS:** a payload saved as a conversation/display name can break
+  rendering and permanently disable message sending for all participants (Crowdin).
+- **Stored XSS → ATO:** XSS rendered in an admin/other-user context escalates to
+  account takeover (Hotmart, sidebar). Prove server-side storage + cross-context.

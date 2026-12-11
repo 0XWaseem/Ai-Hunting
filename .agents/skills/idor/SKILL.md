@@ -56,3 +56,10 @@ Cross-tenant read/write of sensitive data -> P1; same-tenant IDOR or non-sensiti
 - [[auth-bypass]]
 - [[xss]]
 - [[sqli]]
+
+## Field-tested patterns (report corpus, 2026)
+- Prioritize export/download endpoints and presigned/CDN URLs (predictable names, leaked ids).
+- Enumeration + missing-auth chain: a predictable list param (`?checkNumber=`) leaks ids, a second unauth endpoint returns the full object (Bilt POS).
+- Numeric action ids with no ownership check (`/royalties/{id}/cancel`) → cross-user state change.
+- For UI-hides-but-API-allows and role-level authz (not object-id swaps), use `skills/auth-bypass.md` + `memory/targets/broken-access-control.md`.
+- Deeper checklist + confirmed payloads: `memory/targets/idor.md`.

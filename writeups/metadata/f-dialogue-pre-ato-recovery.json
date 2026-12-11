@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-dialogue-pre-ato-recovery",
+  "target": "HackerOne #3824743 (Dialogue)",
+  "vuln_class": "pre-account-takeover",
+  "title": "Pre-account takeover via insecure account recovery",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true
+  },
+  "reason": "Recovery questions can be configured for an email before ownership is verified; the attacker's recovery data persists and blocks the legitimate owner, a pre-acc",
+  "reviewer": "report-intake-2026"
+}

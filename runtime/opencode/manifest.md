@@ -192,7 +192,7 @@ Every hunt follows this orchestrated dispatch sequence:
 | Cloud/Mobile/AI | no dedicated skill in registry |
 | Web3 | no dedicated skill in registry |
 | Workflow/Chain | business-logic, race-condition, open-redirect, csrf, file-upload |
-| Foundation | master-bugbounty-rules, learning-engine-integration (boot layer, outside the 20-skill registry budget) |
+| Foundation | master-bugbounty-rules, learning-engine-integration (boot layer, outside the 23-skill registry budget) |
 | Reporting | no registry skill — `report.md` command + §9 standards govern |
 
 ## 8. Memory & Learning Model

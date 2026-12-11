@@ -1,0 +1,16 @@
+{
+  "finding_id": "f-hf-postrevocation-cached-urls",
+  "target": "HackerOne #4007667 (Hugging Face)",
+  "vuln_class": "business-logic",
+  "title": "Content delivery after repo privatization/deletion via cached signed URLs",
+  "severity": "high",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P2",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "no_authorization_check": true
+  },
+  "reason": "Signed/cached delivery URLs keep serving repository content after the repo is privatized or deleted; revocation is not enforced at the CDN/signing layer.",
+  "reviewer": "report-intake-2026"
+}

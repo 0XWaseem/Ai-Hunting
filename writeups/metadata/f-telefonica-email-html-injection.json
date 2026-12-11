@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-telefonica-email-html-injection",
+  "target": "YesWeHack #YWH-PGM7954-617 (telefonica)",
+  "vuln_class": "xss",
+  "title": "HTML injection in system-generated email via name param",
+  "severity": "medium",
+  "confidence": 0.85,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "reflection": true,
+    "no_output_encoding": true
+  },
+  "reason": "User-controlled name is embedded unsanitized into system emails; HTML/links render in the trusted email, enabling phishing from the official domain.",
+  "reviewer": "report-intake-2026"
+}

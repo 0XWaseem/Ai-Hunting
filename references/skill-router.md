@@ -138,5 +138,14 @@
 | severity | any confirmed | none in registry | — | `prioritization.md` P1-P4 |
 | summary/report | session end / user request | none in registry | — | `.opencode/commands/report.md`; report only when asked |
 
+### New classes (2026 report intake)
+
+| Attack Surface | Trigger Surface | Skills to Load | When NOT to Load | Key Patterns |
+|----------------|-----------------|----------------|------------------|--------------|
+| registration / email-change / account-linking / SSO | signup with another's email, unverified-email mutation, change-email, linked IdP | pre-account-takeover, oauth, auth-bypass | — | pre-ATO; SSO `sub` not rebound on email change; survives verify + pw change |
+| exposed cloud/build artifacts | JS `firebaseConfig`/`__meteor_runtime_config__`, `/stats.json`, `.map`, S3/GCS URLs, `/v2/` registry, `/wp-json/wp/v2/users` | cloud-exposure, recon, dorking | — | public Firebase RTDB, S3 ListBucket, secrets in JS, registry anon bearer |
+| identity / audit-log fields | display name, username, message subject, team/project name | unicode-abuse | — | invisible U+3164/ZWSP → blank/anonymous audit log; homoglyph uniqueness bypass |
+| role lifecycle / BFLA | UI 403 but API allows; viewer/read-only reads; downgraded/removed user retains access; cross-org id | auth-bypass, idor, api-testing | — | `memory/targets/broken-access-control.md` |
+
 > Rule: for any surface not listed, run the resolver — fuzzy matching covers
 > the long tail. No payload before the skill gate passes.

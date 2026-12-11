@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-airslate-unauth-token-userid",
+  "target": "HackerOne #3766059 (airSlate/pdfFiller)",
+  "vuln_class": "auth-bypass",
+  "title": "Unauthenticated token generation via user-ID enumeration",
+  "severity": "critical",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P1",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "auth_bypass": true,
+    "privilege_escalation": true
+  },
+  "reason": "Supplying a userId with only an Appkey and no authentication returns a valid auth token for any user; enumerate org members, forge tokens, escalate to organizat",
+  "reviewer": "report-intake-2026"
+}

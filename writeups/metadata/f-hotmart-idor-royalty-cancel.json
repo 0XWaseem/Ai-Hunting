@@ -1,0 +1,17 @@
+{
+  "finding_id": "f-hotmart-idor-royalty-cancel",
+  "target": "HackerOne #3844560 (Hotmart)",
+  "vuln_class": "idor",
+  "title": "IDOR cancels any royalty invitation",
+  "severity": "medium",
+  "confidence": 0.9,
+  "verdict": "CONFIRMED",
+  "priority": "P3",
+  "evidence": "F:/DowL0AD/Reports (original report)",
+  "signals": {
+    "object_reference_guessable": true,
+    "no_authorization_check": true
+  },
+  "reason": "The royalty-cancel endpoint accepts a numeric invitation id without verifying the caller owns it; swapping the id cancels other users' invitations.",
+  "reviewer": "report-intake-2026"
+}

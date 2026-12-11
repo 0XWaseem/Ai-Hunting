@@ -6,8 +6,14 @@
 cookies*
 *tokens*
 
-# Session data and logs
-logs/
+# Session data and logs (keep required dir skeletons, ignore contents)
+logs/*
+!logs/sessions/
+!logs/runs/
+logs/sessions/*
+logs/runs/*
+!logs/sessions/.gitkeep
+!logs/runs/.gitkeep
 *.log
 
 # Evidence with captured traffic
